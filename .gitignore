@@ -1,0 +1,55 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# TensorFlow
+*.tf
+*.tflite
+*.pb
+
+# Virtual Environment
+venv/
+.env
+
+# Dataset (too large for GitHub)
+train/
+valid/
+test/
+train_organized/
+valid_organized/
+test_organized/
+_annotations.coco.json
+*.jpg
+*.png
+!training_plots.png
+
+# IDEs
+.vscode/
+.idea/
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

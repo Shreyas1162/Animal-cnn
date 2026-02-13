@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dog Thermal Classifier</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .upload-area {
+            border: 2px dashed #007bff;
+            padding: 40px;
+            text-align: center;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .upload-area:hover {
+            background-color: #f0f7ff;
+        }
+        input[type="file"] {
+            display: none;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result-box {
+            margin-top: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #fdfdfd;
+        }
+        .confidence-bar {
+            height: 20px;
+            background-color: #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        .progress {
+            height: 100%;
+            background-color: #28a745;
+            transition: width 0.5s;
+        }
+        img {
+            max-width: 100%;
+            max-height: 400px;
+            display: block;
+            margin: 20px auto;
+            border-radius: 5px;
+        }
+        .prob-table {
+            width: 100%;
+            margin-top: 15px;
+            border-collapse: collapse;
+        }
+        .prob-table th, .prob-table td {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Dog Thermal Image Classifier</h1>
+        
+        <form action="/" method="post" enctype="multipart/form-data">
+            <label for="file-upload" class="upload-area">
+                <p>Drag & Drop or Click to Upload Thermal Image</p>
+                <input id="file-upload" type="file" name="file" accept="image/*" onchange="this.form.submit()">
+            </label>
+            <p style="text-align: center; color: #666; font-size: 0.9em;">(JPG, PNG, JPEG allowed)</p>
+        </form>
+
+        {% if result %}
+        <div class="result-box">
+            <h2 style="text-align: center; color: #007bff;">Prediction: {{ result.class|capitalize }}</h2>
+            <p style="text-align: center; font-size: 1.2em;">Confidence: <strong>{{ "%.2f"|format(result.confidence * 100) }}%</strong></p>
+            
+            <img src="{{ url_for('static', filename='uploads/' + filename) }}" alt="Uploaded Image">
+            
+            <h3>Full Probabilities:</h3>
+            <table class="prob-table">
+                <tr>
+                    <th>Class</th>
+                    <th>Probability</th>
+                </tr>
+                {% for class_name, prob in result.probabilities.items() %}
+                <tr>
+                    <td>{{ class_name|capitalize }}</td>
+                    <td>
+                        <div style="display: flex; align-items: center;">
+                            <span style="width: 50px;">{{ "%.1f"|format(prob * 100) }}%</span>
+                            <div class="confidence-bar" style="flex-grow: 1;">
+                                <div class="progress" style="width: {{ prob * 100 }}%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="/" style="text-decoration: none;">
+                    <button style="background-color: #6c757d;">Try Another Image</button>
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

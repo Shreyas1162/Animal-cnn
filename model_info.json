@@ -1,0 +1,20 @@
+{
+    "model_architecture": "MobileNetV2 Transfer Learning",
+    "image_size": 224,
+    "batch_size": 32,
+    "epochs": 10,
+    "num_classes": 3,
+    "class_indices": {
+        "dog": 0,
+        "dogs_person": 1,
+        "person": 2
+    },
+    "training_samples": 131,
+    "validation_samples": 36,
+    "test_samples": 18,
+    "test_accuracy": 0.9444444179534912,
+    "test_loss": 0.1429731398820877,
+    "training_duration_seconds": 243.102895,
+    "model_path": "c:\\CNN\\dog_thermal_classifier.h5",
+    "trained_date": "2026-02-13 12:53:43"
+}
